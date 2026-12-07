@@ -10,8 +10,8 @@ M.config = {
 function M.setup(opts)
 	opts = opts or {}
 
-	if opts.notes_path then
-		opts.notes_path = vim.fn.expand(opts.notes_path)
+	if opts.notes_path and opts.notes_path ~= "" then
+		opts.notes_path = vim.fs.normalize(vim.fn.expand(opts.notes_path))
 	end
 
 	M.config = vim.tbl_deep_extend("force", M.config, opts)
