@@ -6,7 +6,7 @@ local function sanitize(subject)
 	local cfg = require("nota").config
 	local sep = cfg.separator or "_"
 	local s = subject:gsub("%s+", sep)
-	s = s:gsub("[^%w" .. sep .. "%-]", "")
+	s = s:gsub("[^%w" .. vim.pesc(sep) .. "%-]", "")
 	return s
 end
 
