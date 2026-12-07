@@ -6,31 +6,33 @@ local function sanitize(subject)
 	local cfg = require("nota").config
 	local sep = cfg.separator or "_"
 	local s = subject:gsub("%s+", sep)
-	s = s:gsub("[^%w" .. sep .. "%-]", "")
+	s = s:gsub("[^%w" .. vim.pesc(sep) .. "%-]", "")
 	return s
 end
 
----@param date_str string e.g. "2026-04-15"
+---@param timestamp integer epoch seconds
 ---@param sanitized_subject string e.g. "meeting_notes"
 ---@return string dir, string filepath
-local function build_path(date_str, sanitized_subject)
+local function build_path(timestamp, sanitized_subject)
 	local cfg = require("nota").config
-	local year = date_str:sub(1, 4)
-	local month = date_str:sub(6, 7)
-	local day = date_str:sub(9, 10)
+	local year = os.date("%Y", timestamp)
+	local month = os.date("%m", timestamp)
+	local day = os.date("%d", timestamp)
 
 	local dir = cfg.notes_path .. "/" .. year .. "/" .. month .. "/" .. day
+	local date_str = os.date(cfg.date_format, timestamp)
+	date_str = date_str:gsub("[^%w%-_%.]", "-"):gsub("%-+", "-")
+
 	local filename = date_str .. "-" .. sanitized_subject .. ".md"
 	return dir, dir .. "/" .. filename
 end
 
----@param date_str string
----@param sanitized_subject string
+---@param timestamp integer epoch seconds
 ---@param original_subject string
 ---@return string
-local function template(date_str, sanitized_subject, original_subject)
+local function template(timestamp, original_subject)
 	local cfg = require("nota").config
-	local formatted_date = os.date(cfg.date_format, os.time())
+	local formatted_date = os.date(cfg.date_format, timestamp)
 	return table.concat({
 		"---",
 		"Date: " .. formatted_date,
@@ -45,11 +47,9 @@ local function template(date_str, sanitized_subject, original_subject)
 end
 
 ---@param subject string raw subject as typed by the user
----@param date_str string|nil optional date override (defaults to today)
-function M.create(subject, date_str)
-	date_str = date_str or (
-		os.date(require("nota").config.date_format) --[[@as string]]
-	)
+---@param timestamp integer|nil epoch seconds (defaults to now)
+function M.create(subject, timestamp)
+	timestamp = timestamp or os.time()
 	local sanitized = sanitize(subject)
 
 	if sanitized == "" then
@@ -57,7 +57,7 @@ function M.create(subject, date_str)
 		return
 	end
 
-	local dir, filepath = build_path(date_str, sanitized)
+	local dir, filepath = build_path(timestamp, sanitized)
 
 	-- If file already exists, ask the user what to do
 	if vim.fn.filereadable(filepath) == 1 then
@@ -73,7 +73,7 @@ function M.create(subject, date_str)
 
 	vim.fn.mkdir(dir, "p")
 
-	local content = template(date_str, sanitized, subject)
+	local content = template(timestamp, subject)
 	local lines = vim.split(content, "\n")
 	vim.fn.writefile(lines, filepath)
 

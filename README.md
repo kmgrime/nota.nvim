@@ -41,7 +41,7 @@ The `setup()` function accepts a table with the following options:
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `notes_path` | `string` | `nil` (required) | Absolute or `~`-relative path to your notes directory |
-| `date_format` | `string` | `"%Y-%m-%d"` | Date format used in filenames and directory structure |
+| `date_format` | `string` | `"%Y-%m-%d"` | Date format used in filenames and the frontmatter `Date:` field (directories always use `YYYY/MM/DD`) |
 | `separator` | `string` | `"_"` | Character used to replace spaces in subject names |
 
 ## Usage
@@ -89,8 +89,8 @@ No additional configuration is needed. Whichever picker is installed gets used w
 The plugin does not set any keymaps by default. You can add your own:
 
 ```lua
-vim.keymap.set("n", "<leader>nn", "<cmd>nota<cr>", { desc = "New note" })
-vim.keymap.set("n", "<leader>ns", "<cmd>notasearch<cr>", { desc = "Search notes" })
+vim.keymap.set("n", "<leader>nn", "<cmd>Nota<cr>", { desc = "New note" })
+vim.keymap.set("n", "<leader>ns", "<cmd>NotaSearch<cr>", { desc = "Search notes" })
 ```
 
 ## Directory Structure

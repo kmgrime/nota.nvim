@@ -77,6 +77,7 @@ Update your setup() call accordingly.
 - Keep PRs focused on a single change
 - Reference any related issues in the PR description
 - Make sure the plugin loads without errors before submitting
+- Run the test suite with `nvim --headless -u NONE -l tests/run.lua`
 - Test your changes manually in Neovim
 
 ## Reporting Issues
