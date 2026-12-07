@@ -41,7 +41,7 @@ The `setup()` function accepts a table with the following options:
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `notes_path` | `string` | `nil` (required) | Absolute or `~`-relative path to your notes directory |
-| `date_format` | `string` | `"%Y-%m-%d"` | Date format used in filenames and directory structure |
+| `date_format` | `string` | `"%Y-%m-%d"` | Date format used in filenames and the frontmatter `Date:` field (directories always use `YYYY/MM/DD`) |
 | `separator` | `string` | `"_"` | Character used to replace spaces in subject names |
 
 ## Usage
