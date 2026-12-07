@@ -89,8 +89,8 @@ No additional configuration is needed. Whichever picker is installed gets used w
 The plugin does not set any keymaps by default. You can add your own:
 
 ```lua
-vim.keymap.set("n", "<leader>nn", "<cmd>nota<cr>", { desc = "New note" })
-vim.keymap.set("n", "<leader>ns", "<cmd>notasearch<cr>", { desc = "Search notes" })
+vim.keymap.set("n", "<leader>nn", "<cmd>Nota<cr>", { desc = "New note" })
+vim.keymap.set("n", "<leader>ns", "<cmd>NotaSearch<cr>", { desc = "Search notes" })
 ```
 
 ## Directory Structure
